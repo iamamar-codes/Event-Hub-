@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventHub - Online Event Booking & Management</title>
+    <meta name="description" content="Discover and book amazing events. Create and manage events with EventHub - your complete event management solution.">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-calendar-alt"></i>
+                <span>EventHub</span>
+            </div>
+            
+            <div class="nav-links">
+                <a href="#" onclick="showPage('home')" class="nav-link active">Home</a>
+                <a href="#" onclick="showPage('events')" class="nav-link">Events</a>
+                <a href="#" onclick="showPage('dashboard')" class="nav-link" id="dashboardLink" style="display: none;">Dashboard</a>
+            </div>
+            
+            <div class="nav-auth">
+                <button class="btn btn-outline" id="createEventBtn" style="display: none;">
+                    <i class="fas fa-plus"></i> Create Event
+                </button>
+                <button class="btn btn-primary" id="authBtn" onclick="showAuthModal()">Sign In</button>
+                <div class="user-dropdown" id="userDropdown" style="display: none;">
+                    <button class="user-avatar" onclick="toggleDropdown()">
+                        <span id="userInitial">U</span>
+                    </button>
+                    <div class="dropdown-menu" id="dropdownMenu">
+                        <a href="#" onclick="showPage('dashboard')">
+                            <i class="fas fa-user"></i> Dashboard
+                        </a>
+                        <a href="#" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="mainContent">
+        <!-- Home Page -->
+        <div id="homePage" class="page active">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="container">
+                    <h1 class="hero-title">
+                        Discover Amazing
+                        <span class="text-primary">Events</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Find and book tickets for the best events in your area. From conferences to concerts, we've got you covered.
+                    </p>
+                    
+                    <!-- Search Bar -->
+                    <div class="search-container">
+                        <div class="search-input-wrapper">
+                            <i class="fas fa-search search-icon"></i>
+                            <input type="text" id="homeSearchInput" placeholder="Search events..." class="search-input">
+                        </div>
+                    </div>
+                    
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary btn-lg" onclick="showPage('events')">Browse All Events</button>
+                        <button class="btn btn-outline btn-lg" onclick="showAuthModal()">Get Started</button>
+                    </div>
+                    
+                    <!-- Stats -->
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <i class="fas fa-calendar-alt stat-icon"></i>
+                            <div class="stat-value" id="totalEvents">6</div>
+                            <div class="stat-label">Events</div>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-users stat-icon"></i>
+                            <div class="stat-value" id="totalCapacity">3,030</div>
+                            <div class="stat-label">Total Capacity</div>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-star stat-icon"></i>
+                            <div class="stat-value" id="totalCategories">6</div>
+                            <div class="stat-label">Categories</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Categories -->
+            <section class="categories-section">
+                <div class="container">
+                    <h2 class="section-title">Popular Categories</h2>
+                    <div class="categories-grid" id="categoriesGrid">
+                        <!-- Categories will be populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Featured Events -->
+            <section class="featured-events">
+                <div class="container">
+                    <div class="section-header">
+                        <h2 class="section-title">Featured Events</h2>
+                        <p class="section-subtitle">Don't miss out on these amazing upcoming events</p>
+                    </div>
+                    <div class="events-grid" id="featuredEventsGrid">
+                        <!-- Events will be populated by JavaScript -->
+                    </div>
+                    <div class="text-center">
+                        <button class="btn btn-outline btn-lg" onclick="showPage('events')">View All Events</button>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Call to Action -->
+            <section class="cta-section">
+                <div class="container">
+                    <h2 class="cta-title">Ready to Start Your Event Journey?</h2>
+                    <p class="cta-subtitle">Join thousands of event-goers and organizers who trust EventHub for their event needs.</p>
+                    <div class="cta-buttons">
+                        <button class="btn btn-secondary btn-lg" onclick="showAuthModal('register', 'user')">Sign Up as Attendee</button>
+                        <button class="btn btn-outline-white btn-lg" onclick="showAuthModal('register', 'organizer')">Become an Organizer</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Events Page -->
+        <div id="eventsPage" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <h1 class="page-title">All Events</h1>
+                    <p class="page-subtitle">Discover and book tickets for amazing events near you</p>
+                </div>
+                
+                <!-- Filters -->
+                <div class="filters-card">
+                    <div class="filters-header">
+                        <i class="fas fa-filter"></i>
+                        <h3>Filters</h3>
+                        <button class="btn btn-ghost btn-sm" id="clearFiltersBtn" onclick="clearFilters()">
+                            <i class="fas fa-times"></i> Clear All
+                        </button>
+                    </div>
+                    
+                    <div class="filters-grid">
+                        <div class="filter-group">
+                            <div class="search-input-wrapper">
+                                <i class="fas fa-search search-icon"></i>
+                                <input type="text" id="eventSearchInput" placeholder="Search events..." class="search-input">
+                            </div>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <select id="categoryFilter" class="select-input">
+                                <option value="all">All Categories</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <select id="priceFilter" class="select-input">
+                                <option value="all">All Prices</option>
+                                <option value="free">Free</option>
+                                <option value="under-50">Under $50</option>
+                                <option value="50-100">$50 - $100</option>
+                                <option value="100-200">$100 - $200</option>
+                                <option value="over-200">Over $200</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <select id="sortFilter" class="select-input">
+                                <option value="date">Sort by Date</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                                <option value="popularity">Most Popular</option>
+                                <option value="availability">Most Available</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="active-filters" id="activeFilters">
+                        <!-- Active filters will be shown here -->
+                    </div>
+                </div>
+                
+                <div class="results-info">
+                    <p id="resultsCount">Showing 0 of 0 events</p>
+                </div>
+                
+                <div class="events-grid" id="allEventsGrid">
+                    <!-- Events will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Event Detail Page -->
+        <div id="eventDetailPage" class="page">
+            <div class="container">
+                <button class="btn btn-ghost back-btn" onclick="showPage('events')">
+                    <i class="fas fa-arrow-left"></i> Back to Events
+                </button>
+                
+                <div class="event-detail-grid">
+                    <div class="event-detail-main">
+                        <div class="event-image-container">
+                            <img id="eventDetailImage" src="" alt="" class="event-detail-image">
+                            <div class="event-badges" id="eventDetailBadges">
+                                <!-- Badges will be populated by JavaScript -->
+                            </div>
+                        </div>
+                        
+                        <div class="event-detail-content">
+                            <h1 id="eventDetailTitle" class="event-detail-title"></h1>
+                            <p id="eventDetailDescription" class="event-detail-description"></p>
+                            
+                            <div class="event-info-grid">
+                                <div class="event-info-card">
+                                    <h3>Event Details</h3>
+                                    <div class="event-info-list">
+                                        <div class="event-info-item">
+                                            <i class="fas fa-calendar-alt"></i>
+                                            <div>
+                                                <div id="eventDetailDate" class="info-value"></div>
+                                                <div id="eventDetailTime" class="info-label"></div>
+                                            </div>
+                                        </div>
+                                        <div class="event-info-item">
+                                            <i class="fas fa-map-marker-alt"></i>
+                                            <span id="eventDetailLocation"></span>
+                                        </div>
+                                        <div class="event-info-item">
+                                            <i class="fas fa-users"></i>
+                                            <span id="eventDetailCapacity"></span>
+                                        </div>
+                                        <div class="event-info-item">
+                                            <i class="fas fa-user"></i>
+                                            <span id="eventDetailOrganizer"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="event-info-card">
+                                    <h3>Pricing</h3>
+                                    <div class="price-display">
+                                        <span id="eventDetailPrice" class="price-amount">$0</span>
+                                        <span class="price-label">/ ticket</span>
+                                    </div>
+                                    <p class="price-description">Includes all event activities and materials</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="event-detail-sidebar">
+                        <div class="booking-card" id="bookingCard">
+                            <!-- Booking form will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Page -->
+        <div id="dashboardPage" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <h1 class="page-title">Welcome back, <span id="dashboardUserName">User</span>!</h1>
+                    <p class="page-subtitle">Manage your bookings and events from your dashboard</p>
+                </div>
+                
+                <div class="dashboard-tabs">
+                    <button class="tab-btn active" onclick="showDashboardTab('bookings')">My Bookings</button>
+                    <button class="tab-btn" id="eventsTabBtn" onclick="showDashboardTab('events')" style="display: none;">My Events</button>
+                </div>
+                
+                <div id="bookingsTab" class="tab-content active">
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h2><i class="fas fa-ticket-alt"></i> My Bookings</h2>
+                            <p>View and manage your event bookings</p>
+                        </div>
+                        <div class="card-content" id="bookingsContent">
+                            <!-- Bookings will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="eventsTab" class="tab-content">
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <div class="card-header-main">
+                                <h2><i class="fas fa-calendar-alt"></i> My Events</h2>
+                                <p>Manage events you've created</p>
+                            </div>
+                            <button class="btn btn-primary" onclick="showCreateEventForm()">
+                                <i class="fas fa-plus"></i> Create Event
+                            </button>
+                        </div>
+                        <div class="card-content" id="eventsContent">
+                            <!-- Events will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Create Event Page -->
+        <div id="createEventPage" class="page">
+            <div class="container">
+                <div class="form-container">
+                    <div class="form-card">
+                        <div class="form-header">
+                            <h2>Create New Event</h2>
+                            <p>Fill in the details to create your event</p>
+                        </div>
+                        
+                        <form id="createEventForm" class="form-content">
+                            <div class="form-group">
+                                <label for="eventTitle">Event Title</label>
+                                <input type="text" id="eventTitle" name="title" required class="form-input" placeholder="Enter event title">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="eventDescription">Description</label>
+                                <textarea id="eventDescription" name="description" required class="form-textarea" rows="4" placeholder="Describe your event..."></textarea>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="eventDate">Date</label>
+                                    <input type="date" id="eventDate" name="date" required class="form-input">
+                                </div>
+                                <div class="form-group">
+                                    <label for="eventTime">Time</label>
+                                    <input type="time" id="eventTime" name="time" required class="form-input">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="eventLocation">Location</label>
+                                <input type="text" id="eventLocation" name="location" required class="form-input" placeholder="Event location">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="eventCategory">Category</label>
+                                <select id="eventCategory" name="category" required class="form-select">
+                                    <option value="">Select a category</option>
+                                    <option value="Technology">Technology</option>
+                                    <option value="Music">Music</option>
+                                    <option value="Business">Business</option>
+                                    <option value="Art">Art</option>
+                                    <option value="Food & Drink">Food & Drink</option>
+                                    <option value="Health & Fitness">Health & Fitness</option>
+                                    <option value="Education">Education</option>
+                                    <option value="Sports">Sports</option>
+                                    <option value="Entertainment">Entertainment</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="eventPrice">Ticket Price ($)</label>
+                                    <input type="number" id="eventPrice" name="price" required class="form-input" min="0" step="0.01" placeholder="0.00">
+                                </div>
+                                <div class="form-group">
+                                    <label for="eventCapacity">Capacity</label>
+                                    <input type="number" id="eventCapacity" name="capacity" required class="form-input" min="1" placeholder="Maximum attendees">
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary btn-full">Create Event</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>EventHub</h3>
+                    <p>Your complete event booking and management solution. Discover amazing events and create unforgettable experiences.</p>
+                  
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#" onclick="showPage('home')">Home</a></li>
+                        <li><a href="#" onclick="showPage('events')">Browse Events</a></li>
+                        <li><a href="#" onclick="showPage('dashboard')">Dashboard</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 EventHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-tabs">
+                    <button class="tab-btn active" onclick="showAuthTab('login')">Login</button>
+                    <button class="tab-btn" onclick="showAuthTab('register')">Register</button>
+                </div>
+                <button class="modal-close" onclick="hideAuthModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div id="loginTab" class="auth-tab active">
+                <div class="auth-header">
+                    <h2>Welcome Back</h2>
+                    <p>Sign in to your account to continue</p>
+                </div>
+                
+                <form id="loginForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" required class="form-input" placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" required class="form-input" placeholder="Enter your password">
+                    </div>
+                    <p class="demo-info">Demo: Use any email from mock data with password "password"</p>
+                    <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+                </form>
+            </div>
+            
+            <div id="registerTab" class="auth-tab">
+                <div class="auth-header">
+                    <h2>Create Account</h2>
+                    <p>Join EventHub to start booking events</p>
+                </div>
+                
+                <form id="registerForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="registerName">Full Name</label>
+                        <input type="text" id="registerName" required class="form-input" placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Email</label>
+                        <input type="email" id="registerEmail" required class="form-input" placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="registerRole">Account Type</label>
+                        <select id="registerRole" class="form-select">
+                            <option value="user">Event Attendee</option>
+                            <option value="organizer">Event Organizer</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Password</label>
+                        <input type="password" id="registerPassword" required class="form-input" placeholder="Create a password">
+                    </div>
+                    <div class="form-group">
+                        <label for="registerConfirmPassword">Confirm Password</label>
+                        <input type="password" id="registerConfirmPassword" required class="form-input" placeholder="Confirm your password">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- JavaScript Files -->
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
