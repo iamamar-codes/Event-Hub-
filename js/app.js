@@ -279,10 +279,10 @@ function updateActiveFilters() {
     if (currentFilters.price !== 'all') {
         const priceLabels = {
             'free': 'Free',
-            'under-50': 'Under $50',
-            '50-100': '$50 - $100',
-            '100-200': '$100 - $200',
-            'over-200': 'Over $200'
+            'under-50': 'Under ₹5k',
+            '50-100': '₹5k - ₹10k',
+            '100-200': '₹10k - ₹20k',
+            'over-200': 'Over ₹20k'
         };
         activeFilters.push(createActiveFilterBadge('price', priceLabels[currentFilters.price], 'Price'));
     }
