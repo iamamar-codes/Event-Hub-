@@ -10,20 +10,26 @@
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/responsive.css">
-    
+    <link rel="stylesheet" href="css/theme.css">
+
+    <!-- Logo / favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+
     <!-- Font Awesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Google Fonts: Sora (headings) + Plus Jakarta Sans (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
     <!-- Navigation -->
     <nav class="navbar" id="navbar">
         <div class="nav-container">
-            <div class="nav-brand">
-                <i class="fas fa-calendar-alt"></i>
-                <span>EventHub</span>
+            <div class="nav-brand" onclick="showPage('home')">
+                <img src="assets/logo.svg" alt="EventHub logo" class="brand-logo" width="38" height="38">
+                <span class="brand-name">Event<b>Hub</b></span>
             </div>
             
             <div class="nav-links">
@@ -400,7 +406,10 @@
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-brand">
-                    <h3>EventHub</h3>
+                    <div class="brand">
+                        <img src="assets/logo.svg" alt="" class="brand-logo" width="38" height="38">
+                        <h3>EventHub</h3>
+                    </div>
                     <p>Your complete event booking and management solution. Discover amazing events and create unforgettable experiences.</p>
                   
                 </div>

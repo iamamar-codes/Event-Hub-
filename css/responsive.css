@@ -200,7 +200,7 @@
         background: none;
         border: none;
         font-size: 1.25rem;
-        color: #6b7280;
+        color: var(--muted);
         cursor: pointer;
         padding: 0.5rem;
     }
@@ -230,7 +230,7 @@
     
     .nav-links.mobile .nav-link:hover,
     .nav-links.mobile .nav-link.active {
-        background: #f3f4f6;
+        background: var(--surface-2);
         border-bottom: none;
     }
 }
@@ -263,7 +263,7 @@
     .card,
     .event-card {
         box-shadow: none !important;
-        border: 1px solid #e5e7eb !important;
+        border: 1px solid var(--border) !important;
     }
 }
 
@@ -279,7 +279,7 @@
     
     .card,
     .event-card {
-        border: 2px solid #e5e7eb;
+        border: 2px solid var(--border);
     }
 }
 

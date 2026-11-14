@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="EventHub logo">
+  <defs>
+    <linearGradient id="eh" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6d28d9"/>
+      <stop offset=".55" stop-color="#c026d3"/>
+      <stop offset="1" stop-color="#f43f5e"/>
+    </linearGradient>
+  </defs>
+  <!-- rounded badge -->
+  <rect width="64" height="64" rx="16" fill="url(#eh)"/>
+  <!-- ticket with side notches -->
+  <path fill="#fff" d="M15 20h34a4 4 0 0 1 4 4v3.5a4.5 4.5 0 0 0 0 9V40a4 4 0 0 1-4 4H15a4 4 0 0 1-4-4v-3.5a4.5 4.5 0 0 0 0-9V24a4 4 0 0 1 4-4z"/>
+  <!-- perforation -->
+  <path d="M39 23v18" stroke="#c026d3" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 4.2"/>
+  <!-- star -->
+  <path fill="url(#eh)" d="M26 24.6l2.25 4.56 5.03.73-3.64 3.55.86 5.01L26 36.08l-4.5 2.37.86-5.01-3.64-3.55 5.03-.73z"/>
+  <!-- stub lines -->
+  <path d="M43.5 28.5h4M43.5 32h4M43.5 35.5h4" stroke="#6d28d9" stroke-width="2" stroke-linecap="round"/>
+</svg>
